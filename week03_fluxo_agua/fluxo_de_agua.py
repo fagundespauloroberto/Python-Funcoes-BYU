@@ -9,7 +9,11 @@ VELOCIDADE_ABASTECIMENTO = 1.65          # (metros / segundo)
 HDPE_SDR11_DIAMETRO_INTERNO = 0.048692   # (metros)  1.917 polegadas
 HDPE_SDR11_FATOR_ATRITO = 0.018          # (sem unidade)
 VELOCIDADE_RESIDENCIAL = 1.75            # (metros / segundo)
-DENSIDADE_AGUA = 998.2                   # densidade da água (998.2 quilogramas / metro^3)
+DENSIDADE_AGUA = 998.200                 # densidade da água (998.2 quilogramas / metro^3)
+
+############ Desafio adicional ############
+ACELERACAO_DA_GRAVIDADE_TERRA = 9.80665  # aceleração da gravidade na Terra (9.80665 metros / segundo^2)
+VISCOSIDADE_DINAMICA_AGUA = 0.0010016    # viscosidade dinâmica da água (0.0010016 kg / (m * s))
 
 def main():
     altura_torre = float(input("Altura da torre de água (metros): "))
@@ -38,35 +42,36 @@ def main():
     print(f"Pressão na casa: {pressao:.1f} quilopascal")
 
 
-def calc_altura_coluna_agua(altura_torre, altura_tanque):
+def calc_altura_coluna_agua(altura_torre, altura_tanque): #ok
     return altura_torre + 3 * altura_tanque / 4
 
 
-def calc_pressao_pela_altura(altura):
+def calc_pressao_pela_altura(altura): #ok
     #P = (densidade * gravidade * altura) / 1000
-    pressao = (DENSIDADE_AGUA * 9.80665 * altura) / 1000
+    pressao = (DENSIDADE_AGUA * ACELERACAO_DA_GRAVIDADE_TERRA * altura) / 1000
     return pressao
 
 
-def calc_perda_pressao_tubo(diametro_tubo, comprimento_tubo, fator_atrito, velocidade_fluido):
+def calc_perda_pressao_tubo(diametro_tubo, comprimento_tubo, fator_atrito, velocidade_fluido): #ok
     numerador = -fator_atrito * comprimento_tubo * DENSIDADE_AGUA * velocidade_fluido ** 2
     denominador = 2000 * diametro_tubo
     return numerador / denominador
 
 
-def calc_perda_pressao_conexoes(velocidade_fluido, quantidade_conexoes):
-    return -0.04 * DENSIDADE_AGUA * velocidade_fluido ** 2 * quantidade_conexoes / 2000
+def calc_perda_pressao_conexoes(velocidade_fluido, quantidade_conexoes): #ok
+    perda = (-0.04 * DENSIDADE_AGUA * (velocidade_fluido ** 2) * quantidade_conexoes) / 2000
+    return perda
 
 
-def calc_num_reynolds(diametro_hidraulico, velocidade_fluido):
+def calc_num_reynolds(diametro_hidraulico, velocidade_fluido): #ok
     #R = (densidade * diametro * velocidade) / viscosidade
-    reynolds = (DENSIDADE_AGUA * diametro_hidraulico * velocidade_fluido) / 0.0010016
+    reynolds = (DENSIDADE_AGUA * diametro_hidraulico * velocidade_fluido) / VISCOSIDADE_DINAMICA_AGUA
     return reynolds
 
 
 def calc_perda_pressao_reducao_tubo(diametro_maior, velocidade_fluido, numero_reynolds, diametro_menor):
     k = (0.1 + 50 / numero_reynolds) * ((diametro_maior / diametro_menor) ** 4 + 1)
-    return -k * DENSIDADE_AGUA * velocidade_fluido ** 2 / 2000
+    return -k * DENSIDADE_AGUA * velocidade_fluido ** 2 / 2000 #erro no 200 correto é 2000
 
 
 if __name__ == "__main__":
