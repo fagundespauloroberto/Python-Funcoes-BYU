@@ -2,7 +2,11 @@ from pytest import approx
 import pytest 
 
 from fluxo_de_agua import calc_altura_coluna_agua, calc_perda_pressao_conexoes, calc_perda_pressao_tubo
-from fluxo_de_agua import calc_pressao_pela_altura, calc_num_reynolds, calc_perda_pressao_reducao_tubo
+from fluxo_de_agua import calc_pressao_pela_altura, calc_num_reynolds, calc_perda_pressao_reducao_tubo, calc_metro_coluna_agua
+
+###################
+# tarefa adicional, implementado o teste para a conversão de Kilopascais para Metros de Coluna de água(MCA)
+###############
 
 def test_calcular_altura_coluna_agua():
     # Teste 1: Valores de entrada típicos
@@ -180,6 +184,17 @@ def test_calc_pressao_reducao_tubo():
     perda_calculada = calc_perda_pressao_reducao_tubo(diametro_maior, velocidade_fluido, numero_reynolds, diametro_menor)
     assert perda_calculada == approx(perda_esperada, abs=1)
 
+##################################################################################
+def test_calc_metro_coluna_agua():
+    kilopascais = 0.0
+    metro_esperado = 0.0
+    metro_calculado = calc_metro_coluna_agua(kilopascais)
+    assert metro_calculado == approx(metro_esperado, abs=0.001)
+    
+    kilopascais = 100.0
+    metro_esperado = 10.197
+    metro_calculado = calc_metro_coluna_agua(kilopascais)
+    assert metro_calculado == approx(metro_esperado, abs=0.001)
 
 # Chama a função main que faz parte do pytest para que o
 # o computador execute as funções de teste neste arquivo.
