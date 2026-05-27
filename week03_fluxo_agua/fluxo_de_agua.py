@@ -14,6 +14,10 @@ DENSIDADE_AGUA = 998.200                 # densidade da água (998.2 quilogramas
 ############ Desafio adicional ############
 ACELERACAO_DA_GRAVIDADE_TERRA = 9.80665  # aceleração da gravidade na Terra (9.80665 metros / segundo^2)
 VISCOSIDADE_DINAMICA_AGUA = 0.0010016    # viscosidade dinâmica da água (0.0010016 kg / (m * s))
+METROS_COLUNA_AGUA = 0.101974428892      # multiplique o valor em kilopascais pelo fator de conversão '0,101974428892'.
+###################
+# tarefa adicional, implementado a conversão de Kilopascais para Metros de Coluna de água(MCA)
+###############
 
 def main():
     altura_torre = float(input("Altura da torre de água (metros): "))
@@ -40,6 +44,9 @@ def main():
     perda = calc_perda_pressao_tubo(diametro, comprimento2, atrito, velocidade)
     pressao += perda
     print(f"Pressão na casa: {pressao:.1f} quilopascal")
+    kilopascais = 0.00
+    mca = calc_metro_coluna_agua(pressao)
+    print(f"Metros de Coluna d'Água (MCA) {mca:.1f}")   
 
 
 def calc_altura_coluna_agua(altura_torre, altura_tanque): #ok
@@ -73,6 +80,9 @@ def calc_perda_pressao_reducao_tubo(diametro_maior, velocidade_fluido, numero_re
     k = (0.1 + 50 / numero_reynolds) * ((diametro_maior / diametro_menor) ** 4 + 1)
     return -k * DENSIDADE_AGUA * velocidade_fluido ** 2 / 2000 #erro no 200 correto é 2000
 
+def calc_metro_coluna_agua(kilopascais):
+    return (kilopascais * METROS_COLUNA_AGUA)
 
 if __name__ == "__main__":
     main()
+
