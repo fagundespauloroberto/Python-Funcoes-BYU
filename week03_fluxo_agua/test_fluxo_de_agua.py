@@ -8,7 +8,6 @@ def test_calcular_altura_coluna_agua():
     # Teste 1: Valores de entrada típicos
     altura_torre = 0.0
     altura_tanque = 0.0
-    
     altura_esperada = 0.00  # Valor esperado para a altura da coluna de água (em metros)
     altura_calculada = calc_altura_coluna_agua(altura_torre, altura_tanque)
     assert altura_calculada == approx(altura_esperada, rel=1e-2)
