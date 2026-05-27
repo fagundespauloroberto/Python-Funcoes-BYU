@@ -20,19 +20,17 @@ massa_molar
 
 def criar_tabela_periodica():
     tabela_periodica = {
-        'H': {'nome': 'Hidrogênio', 'numero_atomico': 1, 'massa_atomica': 1.008},
-        'He': {'nome': 'Hélio', 'numero_atomico': 2, 'massa_atomica': 4.0026},
-        'Li': {'nome': 'Lítio', 'numero_atomico': 3, 'massa_atomica': 6.94},
-        'Be': {'nome': 'Berílio', 'numero_atomico': 4, 'massa_atomica': 9.0122},
-        'B': {'nome': 'Boro', 'numero_atomico': 5, 'massa_atomica': 10.81},
-        # Adicione mais elementos conforme necessário
+    "Ac": ["Actínio", 227],
+    "Ag": ["Prata", 107.8682],
+    "Al": ["Alumínio", 26.9815386],
+    "Ar": ["Argônio", 39.948],
     }
     return tabela_periodica
 
 def obter_informacoes_elemento(tabela_periodica, simbolo):
     elemento = tabela_periodica.get(simbolo)
     if elemento:
-        return f"Elemento: {elemento['nome']}, Número Atômico: {elemento['numero_atomico']}, Massa Atômica: {elemento['massa_atomica']} u"
+        return f"Elemento: {elemento[0]}, Número Atômico: {elemento[1]}, Massa Atômica: {elemento[2]} u"
     else:
         return "Elemento não encontrado na tabela periódica."
     
@@ -41,7 +39,7 @@ def calcular_massa_molar(tabela_periodica, formula):
     for simbolo in formula:
         elemento = tabela_periodica.get(simbolo)
         if elemento:
-            massa_molar += elemento['massa_atomica']
+            massa_molar += elemento[2]
         else:
             return "Elemento não encontrado na tabela periódica."
     return massa_molar  
