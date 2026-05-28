@@ -139,6 +139,7 @@ def calcular_massa_molar(dic_tabela_periodica, formula):
             return 0.00
     return massa_molar  
 
+
 def main():
     amostra = 0.000000
     mols = 0.000000

@@ -1,6 +1,6 @@
 # Direitos Autorais 2020, Brigham Young University-Idaho. Todos os direitos reservados.
 
-from quimica import criar_tabela_periodica
+from quimica import criar_tabela_periodica, interpretar_formula, calcular_massa_molar, FormulaError
 from pytest import approx
 import pytest
 
@@ -252,24 +252,22 @@ def test_calcular_massa_molar():
 
     # Chame a função calcular_massa_molar
     # e verifique se ela retorna um número.
-    massa = calcular_massa_molar([["O", 2]], dic_da_tabela_periodica)
+    massa = calcular_massa_molar(dic_da_tabela_periodica, [["O", 2]])
 
     assert isinstance(massa, (int, float)), \
         "A função calcular_massa_molar deve retornar um número: " \
         f"era esperado um número, mas foi encontrado um {type(massa)}"
 
     # Verifique se os valores retornados estão corretos.
-    assert calcular_massa_molar([], dic_da_tabela_periodica) == 0
+    assert calcular_massa_molar(dic_da_tabela_periodica, []) == 0
 
-    assert calcular_massa_molar([["O", 2]], dic_da_tabela_periodica) \
+    assert calcular_massa_molar(dic_da_tabela_periodica, [["O", 2]]) \
         == approx(31.9988)
 
-    assert calcular_massa_molar([["C", 6], ["H", 6]], dic_da_tabela_periodica) \
+    assert calcular_massa_molar(dic_da_tabela_periodica, [["C", 6], ["H", 6]]) \
         == approx(78.11184)
 
-    assert calcular_massa_molar(
-        [["C", 13], ["H", 16], ["N", 2], ["O", 2]],
-        dic_da_tabela_periodica
+    assert calcular_massa_molar(dic_da_tabela_periodica,[["C", 13], ["H", 16], ["N", 2], ["O", 2]]
     ) == approx(232.27834)
 
 # Chame a função main que faz parte do pytest para que o
